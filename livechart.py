@@ -1227,7 +1227,8 @@ def draw_compare(cv, stocks, current, view, x, y, w, h):
                     if 0 <= r < plot_h and r not in taken), row)
         taken.add(row)
         cv.put(x + plot_w, top + row, f" {stock.symbol[:8]} {values[-1]:+.{digits}f}% ".ljust(axis_w), style + ";1")
-    start = time.strftime("%d %b %H:%M:%S", time.localtime(layout.bars[0][T]))
+    step = INTERVALS[view.interval if view.range == "Live" else RANGES[view.range][0]][0]
+    start = time.strftime("%d %b %Y" if step >= 86400 else "%d %b %H:%M:%S", time.localtime(layout.bars[0][T]))
     cv.put(x, y, f" Compare: % change since {start}, using {stocks[current].symbol}'s trading hours",
            paint("flat"), x + w)
     if view.labels:

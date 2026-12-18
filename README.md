@@ -1,31 +1,13 @@
 # livechart
 
-Live stock and crypto charts in your terminal, similar to TradingView. The newest candle sits at
-the right edge and the chart shifts left as each new one starts, with candles from 1 second to 1 week.
+A free, open-source alternative to TradingView charts, right in your terminal. Watch live stock
+and crypto prices tick in, with candles from 1 second to 1 week, ranges up to 5 years, trend lines,
+and several stocks compared on one chart. No account, no subscription, no ads.
 
-```
- NVDA   AAPL   BTC-USD
- NVDA NVIDIA Corporation   134.84  -2.93 (-2.13%)  Pre-market  updated 1s ago
- High 135.83  Low 132.85  Last session's volume 382.04M
+![livechart showing NVDA with 1-second to 1-minute candles, ranges from 1 day to 1 year, a trend line, and NVDA, TSM and AVGO compared](docs/demo.gif)
 
-·   · ╷ ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   136.00
-      ██ ██
-╷  ▄▄ ██ ██                                                             │
-██ ▀▀    ██ ╷                                         │  ╷           ▄▄ ▄▄ ▄▄ ▄▄ │  ▄▄
-▀▀  ·   ·▀▀ ▀▀ ██ ▄▄·│  ·   ·   ·   ·   ·   ·   ·  ▄▄ ██·██ ▄▄ ▄▄ ▄▄·██ ▀▀ ▀▀ ▀▀·██ ██  135.00
-╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌│╌ ██╌██ ██╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌██ │ ╌██ ██╌╵╌ │ ╌╵╌ ╌ ╌╵╌ ╌ ╌██ │ ╌ 134.84
-                  ╵     ██                   ╷  ██ ██    ██ ██                   ▀▀
-                        ▀▀ ██          │  ██ ▄▄ ██ ╵     ▀▀
-                        │  ██ ▄▄    ██ ██ ██ ▀▀ ▀▀       │
-·   ·   ·   ·   ·   ·   ·   · ██·▄▄ ██ │· │ ·╵  ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   134.00
-                              ██ ██ │     ╵
-                              ██ ██ ╵
-·   ·   ·   ·   ·   ·   ·   · ╵ ·▀▀ ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   133.00
-04:15       04:35       04:55       05:15       05:35       05:55       06:15
-  Live  1D  1W  1M  3M  6M  1Y  5Y    Candle  1s  5s  15s  30s  1m  5m  15m  30m  1h  1d  1w
-```
-
-(In the terminal, rising candles are green and falling ones red.)
+*Recorded with live NVDA, TSM and AVGO data: candle sizes, ranges up to 1 year, drawing lines,
+and the compare view.*
 
 ## Features
 
@@ -138,7 +120,7 @@ Drawn lines are saved to `~/.config/livechart/lines.json` as you draw them.
 ## About the data
 
 livechart uses Yahoo Finance's public web endpoints, which aren't an official API, so they can
-change or stop working. It isn't affiliated with Yahoo. Some things to know:
+change or stop working. It isn't affiliated with Yahoo or TradingView. Some things to know:
 
 - Yahoo keeps no second-by-second history. On charts under 1 minute, earlier time is filled with
   1-minute candles, left of a dotted divider, and second candles build up while the app runs.
